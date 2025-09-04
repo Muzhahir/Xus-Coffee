@@ -1,0 +1,108 @@
+
+
+<?php
+
+include 'config.php';
+
+session_start();
+
+
+
+if(isset($_POST['add_to_cart'])){
+   header('location:login.php');
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>home</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="css/css_user.css">
+
+</head>
+<body>
+   
+<?php include 'public_header.php'; ?>
+
+<section class="home">
+
+   <div class="content">
+      <h3>Your Daily Dose of Warmth and Flavor.</h3>
+      <p>Try out other subscriptions to enjoy more benefit every month.</p>
+      <a href="public_shop.php" class="white-btn">discover more</a>
+   </div>
+
+</section>
+
+<section class="products">
+
+   <h1 class="title">latest products</h1>
+
+   <div class="box-container">
+
+      <?php  
+         $select_products = mysqli_query($conn, "SELECT * FROM `products` LIMIT 6") or die('query failed');
+         if(mysqli_num_rows($select_products) > 0){
+            while($fetch_products = mysqli_fetch_assoc($select_products)){
+      ?>
+     <form action="" method="post" class="box">
+      <img class="image" src="uploaded_img/<?php echo $fetch_products['product_image']; ?>" alt="">
+      <div class="name"><?php echo $fetch_products['product_name']; ?></div>
+      <div class="price">RM<?php echo $fetch_products['product_price']; ?></div>
+      <input type="number" min="1" name="product_quantity" value="1" class="qty">
+      <input type="hidden" name="product_name" value="<?php echo $fetch_products['product_name']; ?>">
+      <input type="hidden" name="product_price" value="<?php echo $fetch_products['product_price']; ?>">
+      <input type="hidden" name="product_image" value="<?php echo $fetch_products['product_image']; ?>">
+      <input type="submit" value="Login & buy now" name="add_to_cart" class="btn">
+     </form>
+      <?php
+         }
+      }else{
+         echo '<p class="empty">no products added yet!</p>';
+      }
+      ?>
+   </div>
+
+   <div class="load-more" style="margin-top: 2rem; text-align:center">
+      <a href="public_shop.php" class="option-btn">Load more</a>
+   </div>
+
+</section>
+
+<section class="about">
+
+   <div class="flex">
+
+
+      <div class="content">
+         <h3>about us</h3>
+         <p>Welcome to Xus Coffee, where quality meets satisfaction. At Xus Coffee, we offer premium coffee made with the finest beans, along with a range of exclusive merchandise that you can earn through our loyalty program. We're more than just a coffee shop - we're a community focused on delivering an exceptional experience to our valued customers.</p>
+         <a href="public_about.php" class="btn">read more</a>
+      </div>
+
+   </div>
+
+</section>
+
+
+
+
+
+
+<?php include 'public_footer.php'; ?>
+
+<!-- custom js file link  -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
+
